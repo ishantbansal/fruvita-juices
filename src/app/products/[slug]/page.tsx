@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import JuiceBottle from "@/components/JuiceBottle";
 import ProductCard from "@/components/ProductCard";
 import Blob from "@/components/Blob";
-import { getProduct, products } from "@/data/products";
+import { getProduct, getSizeVariants, products } from "@/data/products";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -20,13 +20,13 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: product.name,
+    title: `${product.name} ${product.size}`,
     description: product.short,
     alternates: {
       canonical: `/products/${product.slug}`,
     },
     openGraph: {
-      title: `${product.name} — Fruvita`,
+      title: `${product.name} ${product.size} — Fruvita`,
       description: product.short,
       url: `/products/${product.slug}`,
       images: product.image ? [{ url: product.image }] : undefined,
@@ -43,12 +43,17 @@ export default async function ProductDetailPage({
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const related = products.filter((p) => p.line === product.line && p.slug !== product.slug).slice(0, 4);
+  const variants = getSizeVariants(product);
+  // other sizes of this flavor first, then the rest of the range
+  const related = [
+    ...products.filter((p) => p.flavor === product.flavor && p.slug !== product.slug),
+    ...products.filter((p) => p.flavor !== product.flavor),
+  ].slice(0, 4);
 
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: `${product.name} ${product.size}`,
     description: product.short,
     brand: {
       "@type": "Brand",
@@ -85,20 +90,20 @@ export default async function ProductDetailPage({
             href="/products"
             className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-mango-deep)]"
           >
-            ← Back to All Juices
+            ← Back to All Products
           </Link>
 
           <div className="mt-8 grid grid-cols-1 items-center gap-12 md:grid-cols-2">
             <div className="relative flex justify-center">
               {product.image ? (
-                <div className="relative h-[420px] w-64 animate-float-slow">
+                <div className="relative aspect-[3/4] w-72 max-w-full animate-float-slow overflow-hidden rounded-3xl shadow-[0_32px_48px_-16px_rgba(42,33,23,0.45)]">
                   <Image
                     src={product.image}
-                    alt={product.name}
+                    alt={`${product.name} ${product.size}`}
                     fill
-                    sizes="256px"
+                    sizes="288px"
                     priority
-                    className="product-photo-mask object-contain drop-shadow-[0_28px_32px_rgba(42,33,23,0.3)]"
+                    className="object-cover"
                   />
                 </div>
               ) : (
@@ -113,7 +118,7 @@ export default async function ProductDetailPage({
                 className="inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white"
                 style={{ background: product.colors.accent }}
               >
-                {product.line}
+                {product.size}
               </span>
               <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-[var(--color-ink)] md:text-5xl">
                 {product.name}
@@ -121,6 +126,31 @@ export default async function ProductDetailPage({
               <p className="mt-2 font-display text-xl italic text-[var(--color-ink-soft)]">
                 {product.tagline}
               </p>
+              {variants.length > 1 && (
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--color-ink-soft)]">
+                    Available in
+                  </span>
+                  {variants.map((v) => (
+                    <Link
+                      key={v.slug}
+                      href={`/products/${v.slug}`}
+                      className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors ${
+                        v.slug === product.slug
+                          ? "text-white"
+                          : "text-[var(--color-ink)] hover:border-[var(--color-ink)]"
+                      }`}
+                      style={
+                        v.slug === product.slug
+                          ? { background: product.colors.accent, borderColor: product.colors.accent }
+                          : { borderColor: "var(--color-line)" }
+                      }
+                    >
+                      {v.size}
+                    </Link>
+                  ))}
+                </div>
+              )}
               <p className="mt-6 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                 {product.long}
               </p>
@@ -147,7 +177,7 @@ export default async function ProductDetailPage({
                   href="/products"
                   className="rounded-full border border-[var(--color-ink)]/20 px-8 py-3.5 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
                 >
-                  See All Flavors
+                  See All Products
                 </Link>
               </div>
             </div>

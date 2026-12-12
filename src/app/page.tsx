@@ -29,11 +29,12 @@ const pillars = [
 ];
 
 const heroBottles = [
-  getProduct("mango")!,
-  getProduct("guava")!,
-  getProduct("pomegranate")!,
-  getProduct("pineapple")!,
+  getProduct("dragon-fruit-1l")!,
+  getProduct("mango-1l")!,
+  getProduct("guava-1l")!,
 ];
+// width of each hero photo (the middle one is the largest)
+const heroWidths = ["w-[29%]", "w-[38%]", "w-[29%]"];
 const pillarColors = ["var(--color-mango-deep)", "var(--color-guava-deep)", "var(--color-leaf-deep)"];
 
 export default function Home() {
@@ -90,16 +91,16 @@ export default function Home() {
             {heroBottles.map((p, i) => (
               <div
                 key={p.slug}
-                className={`relative ${i % 2 === 0 ? "animate-float-slow" : "animate-float-slower"}`}
-                style={{ height: `${260 + (i % 2) * 60}px`, width: "90px" }}
+                className={`relative aspect-[3/4] overflow-hidden rounded-2xl shadow-[0_24px_36px_-14px_rgba(42,33,23,0.45)] ${heroWidths[i]} ${i % 2 === 0 ? "animate-float-slow" : "animate-float-slower"}`}
               >
                 {p.image ? (
                   <Image
                     src={p.image}
-                    alt={p.name}
+                    alt={`${p.name} ${p.size}`}
                     fill
-                    sizes="120px"
-                    className="product-photo-mask object-contain drop-shadow-[0_16px_20px_rgba(42,33,23,0.3)]"
+                    sizes="180px"
+                    priority
+                    className="object-cover"
                   />
                 ) : (
                   <JuiceBottle {...p.colors} className="h-full w-full" />
@@ -175,13 +176,13 @@ export default function Home() {
               Explore the Range
             </h2>
             <p className="mt-4 max-w-xl text-[var(--color-ink-soft)]">
-              From everyday classics to bold new blends — thirteen flavors,
-              all real fruit.
+              Six flavors in 250 ml, 1 litre and 1.8 litre bottles — pick your
+              favorite.
             </p>
           </Reveal>
 
           <div className="mt-14 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4">
-            {products.slice(0, 8).map((p, i) => (
+            {products.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 4) * 80}>
                 <ProductCard product={p} />
               </Reveal>
@@ -193,7 +194,7 @@ export default function Home() {
               href="/products"
               className="rounded-full bg-[var(--color-ink)] px-8 py-3.5 text-sm font-semibold text-[var(--color-cream)] transition-transform hover:scale-105"
             >
-              View All 14 Flavors →
+              View All Products →
             </Link>
           </div>
         </div>

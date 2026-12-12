@@ -1,0 +1,104 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+  },
+  "routes": [
+    {
+      "route": "/products/mango",
+      "redirect": "/products/mango-1l",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/guava",
+      "redirect": "/products/guava-1l",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/litchi",
+      "redirect": "/products/litchi-1l",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/dragon-fruit",
+      "redirect": "/products/dragon-fruit-1l",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/mixed-fruit",
+      "redirect": "/products/mix-fruit-1l",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/cranberry-thrill",
+      "redirect": "/products/cranberry-250ml",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/orange",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/pineapple",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/pomegranate",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/apple",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/peachy",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/electric-peachy",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/kiwi-kiss",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/guava-thrill",
+      "redirect": "/products",
+      "statusCode": 301
+    },
+    {
+      "route": "/_next/static/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/brand/*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, immutable"
+      }
+    },
+    {
+      "route": "/products/*.webp",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, immutable"
+      }
+    }
+  ],
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
+  }
+}

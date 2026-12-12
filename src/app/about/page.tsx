@@ -99,8 +99,9 @@ export default function AboutPage() {
             corners.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            Today, Fruvita makes 14 flavors across two lines — our classic
-            Originals and our bolder Mix &amp; Thrill range — sold across{" "}
+            Today, Fruvita makes six flavors — Mango, Guava, Mix Fruit, Litchi,
+            Cranberry and Dragon Fruit — in bottles from 250 ml to 1.8 litres,
+            sold across{" "}
             <span className="font-semibold text-[var(--color-ink)]">
               India
             </span>
